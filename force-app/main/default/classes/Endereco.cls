@@ -7,6 +7,39 @@ public with sharing class Endereco {
   private String cep;
   private String complemento;
 
+  private ufValida(String uf) {
+    List<String> ufsValidas = new List<String>{
+      'AC',
+      'AL',
+      'AP',
+      'AM',
+      'BA',
+      'CE',
+      'DF',
+      'ES',
+      'GO',
+      'MA',
+      'MT',
+      'MS',
+      'MG',
+      'PA',
+      'PB',
+      'PR',
+      'PE',
+      'PI',
+      'RJ',
+      'RN',
+      'RS',
+      'RO',
+      'RR',
+      'SC',
+      'SP',
+      'SE',
+      'TO'
+    };
+    return ufsValidas.contains(uf?.toUpperCase());
+  }
+
   public String getRua() {
     return rua;
   }
@@ -44,7 +77,11 @@ public with sharing class Endereco {
   }
 
   public void setUf(String uf) {
-    this.uf = uf;
+    if (ufValida(uf)) {
+      this.uf = uf;
+    } else {
+      throw new UfInvalidaException('UF invalida');
+    }
   }
 
   public String getComplemento() {
